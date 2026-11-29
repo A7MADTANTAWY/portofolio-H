@@ -1,0 +1,101 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --accent-purple: #7c3aed;
+  --accent-amber: #f59e0b;
+  --accent-gradient: linear-gradient(110deg, var(--accent-purple) 0%, #a855f7 45%, var(--accent-amber) 100%);
+  --bg: #0a0a0a;
+  --card: #141414;
+  --border: rgba(255, 255, 255, 0.08);
+  --muted: #a1a1aa;
+  color-scheme: dark;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 96px;
+    scrollbar-color: rgba(124, 58, 237, 0.6) #0a0a0a;
+    scrollbar-width: thin;
+  }
+
+  body {
+    @apply bg-ink-900 font-sans text-white antialiased;
+    min-width: 320px;
+  }
+
+  h1, h2, h3, h4 {
+    @apply font-bold tracking-tight text-white;
+  }
+
+  p {
+    @apply text-muted;
+  }
+
+  ::selection {
+    background: rgba(124, 58, 237, 0.45);
+    color: #fff;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--accent-amber);
+    outline-offset: 3px;
+  }
+
+  ::-webkit-scrollbar {
+    width: 10px;
+  }
+
+  ::-webkit-scrollbar-track {
+    background: #0a0a0a;
+  }
+
+  ::-webkit-scrollbar-thumb {
+    background: linear-gradient(180deg, #7c3aed, #f59e0b);
+    border: 2px solid #0a0a0a;
+    border-radius: 999px;
+  }
+}
+
+@layer components {
+  .container-page {
+    @apply mx-auto w-full max-w-container px-5 sm:px-8 lg:px-10;
+  }
+
+  .gradient-text {
+    background: var(--accent-gradient);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+
+  .glass-card {
+    @apply rounded-2xl border border-white/[0.08] bg-ink-800/80 shadow-card;
+  }
+
+  .pill {
+    @apply inline-flex items-center rounded-full border border-white/10 bg-white/[0.04] px-3 py-1 text-xs font-medium text-zinc-300;
+  }
+
+  .hero-wave {
+    will-change: transform;
+    animation: wave-drift 26s ease-in-out infinite alternate;
+  }
+
+  .hero-wave--slow {
+    animation-duration: 34s;
+    animation-direction: alternate-reverse;
+  }
+}
+
+@keyframes wave-drift {
+  from { transform: translate3d(-2%, 0, 0); }
+  to   { transform: translate3d(2%, -8px, 0); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .hero-wave { animation: none; will-change: auto; }
+}
