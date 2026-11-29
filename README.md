@@ -14,10 +14,9 @@ npx tailwindcss init -p
 npm run dev
 ```
 
-The repository already contains all configuration, so you can simply run:
+The repository already contains all configuration, so from the repo root simply run:
 
 ```bash
-cd portfolio
 npm install
 npm run dev
 ```
@@ -32,7 +31,7 @@ npm run preview
 ## Structure
 
 ```
-portfolio/
+repo root/
 ├── public/
 │   ├── Hassan_Abd_El-Rahman_CV.pdf
 │   └── favicon.svg
